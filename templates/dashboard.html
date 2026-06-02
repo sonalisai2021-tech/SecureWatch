@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureWatch SOC Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>🛡️ SecureWatch SOC Dashboard</h1>
+
+<div class="card">
+    <h2>Total Security Logs: {{ total }}</h2>
+</div>
+
+<div class="card alert">
+    <h2>Status: {{ alert }}</h2>
+</div>
+
+<hr>
+
+<h2>🚨 Suspicious IPs</h2>
+
+<table border="1" style="margin:auto;">
+    <tr>
+        <th>IP Address</th>
+    </tr>
+
+    {% for ip in suspicious_ips %}
+    <tr>
+        <td>{{ ip }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a href="/">Back to Login</a>
+
+</body>
+</html>
